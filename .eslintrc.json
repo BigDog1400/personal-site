@@ -1,9 +1,10 @@
 {
-  "extends": "next/core-web-vitals",
-
-  // Añade formatjs a la lista de plugins de ESLint
-  "plugins": ["formatjs"],
-  // Añade la regla formatjs/enforce-id a la lista de reglas de ESLint
+  "parser": "@typescript-eslint/parser",
+  "extends": [
+    "eslint:recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "plugins": ["@typescript-eslint", "formatjs"],
   "rules": {
     "formatjs/enforce-id": [
       "error",

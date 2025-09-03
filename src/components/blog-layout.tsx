@@ -1,7 +1,7 @@
 import React from "react";
 import { CommonLayoutPage } from "./common-layout";
-import Head from "next/head";
 import CommentsSection from "./comments-section";
+import { IntlShape } from "react-intl";
 
 interface BlogLayoutProps {
   children: React.ReactNode;
@@ -12,27 +12,20 @@ interface BlogLayoutProps {
     image: string;
     id: string;
   };
+  locale: "en" | "es";
+  asPath: string;
+  intl: IntlShape;
 }
 
-export function BlogLayoutPage({ meta, children }: BlogLayoutProps) {
+export function BlogLayoutPage({
+  meta,
+  children,
+  locale,
+  asPath,
+  intl,
+}: BlogLayoutProps) {
   return (
-    <CommonLayoutPage>
-      <Head>
-        <meta property="og:title" content={meta.title} key="ogtitle" />
-        <meta
-          property="og:description"
-          content={meta.description}
-          key="ogdesc"
-        />
-        {/* <meta property="og:image" content={meta.img} key="ogimage" /> */}
-        <meta
-          property="og:url"
-          content={process.env.NEXT_PUBLIC_WEBSITE_URL + `/blog/${meta.id}`}
-          key="ogurl"
-        />
-        <meta property="og:type" content="article" key="ogtype" />
-        <title>{`Blog | ${meta.title}`}</title>
-      </Head>
+    <CommonLayoutPage locale={locale} asPath={asPath} intl={intl}>
       <div className="flex flex-col justify-center items-center mb-20 px-5">
         <div className="flex flex-col justify-center items-start max-w-4xl mt-10 space-y-5">
           <h1 className="text-4xl md:text-5xl font-bold text-white">
@@ -52,7 +45,7 @@ export function BlogLayoutPage({ meta, children }: BlogLayoutProps) {
         </div>
         {/* comment section */}
         <div className="max-w-4xl w-full mt-10">
-          <CommentsSection />
+          <CommentsSection locale={locale} />
         </div>
       </div>
     </CommonLayoutPage>

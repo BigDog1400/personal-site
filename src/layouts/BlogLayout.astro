@@ -1,0 +1,35 @@
+---
+import { BlogLayoutPage } from "../components/blog-layout.tsx";
+import { HeadMetadata } from "../components/head-metadata.tsx";
+import { getIntl } from "../utils/i18n";
+import "../styles/globals.css";
+
+const { frontmatter } = Astro.props;
+const { lang, id } = frontmatter;
+const intl = getIntl(lang as "en" | "es");
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <HeadMetadata
+      title={`Blog | ${frontmatter.title}`}
+      description={frontmatter.description}
+      url={Astro.site ? `${Astro.site.href}blog/${id}` : `http://localhost:3000/blog/${id}`}
+    />
+  </head>
+  <body>
+    <BlogLayoutPage
+      client:load
+      meta={frontmatter}
+      locale={lang}
+      asPath={`/${lang}/blog/${id}`}
+      intl={intl}
+    >
+      <slot />
+    </BlogLayoutPage>
+  </body>
+</html>

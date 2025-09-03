@@ -1,5 +1,7 @@
 import React from "react";
-import { FaGithub, FaTelegramPlane, FaTwitter } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa/index.js";
+import { FaTelegramPlane } from "react-icons/fa/index.js";
+import { FaTwitter } from "react-icons/fa/index.js";
 
 function SocialLinks() {
   return (

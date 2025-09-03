@@ -1,0 +1,29 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
+}
+
+import HomePage from "../../components/HomePage.tsx";
+import { HeadMetadata } from "../../components/head-metadata.tsx";
+import { getIntl } from "../../utils/i18n";
+import "../../styles/globals.css";
+
+const { lang } = Astro.params;
+const asPath = `/${lang}`;
+const intl = getIntl(lang as "en" | "es");
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <HeadMetadata
+      url={Astro.site ? Astro.site.href : "http://localhost:3000"}
+    />
+  </head>
+  <body>
+    <HomePage client:load locale={lang} asPath={asPath} intl={intl} />
+  </body>
+</html>

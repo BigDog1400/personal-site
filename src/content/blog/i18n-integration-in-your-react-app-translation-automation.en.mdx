@@ -7,6 +7,7 @@ author: Isaac P.
 id: i18n-integration-in-your-react-app-translation-automation
 tags: react, internationalization, i18n, react-intl
 lang: en
+layout: ../../layouts/BlogLayout.astro
 ---
 
 When internationalizing our application, we have to make sure that our content (text, images, currencies, etc.) adapts to the different cultures, regions or languages of the users who visit our website.
@@ -375,7 +376,6 @@ Additionally, we can pass the `--format` argument, if we are using a specific fo
 
 When we run our script we will see that the `src/translations/compiled-messages` folder has been created and that the compiled `.json` files have been created inside this folder.
 
-<CH.Code>
 ```json src/translations/compiled-messages/es.json
 {
   "G2U8Pi": [
@@ -397,8 +397,6 @@ When we run our script we will see that the `src/translations/compiled-messages`
   ]
 }
 ```
-
-</CH.Code>
 
 Great! Now that we have our messages compiled we can use them in our application.
 

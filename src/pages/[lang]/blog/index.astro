@@ -1,0 +1,106 @@
+---
+export function getStaticPaths() {
+  return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
+}
+
+import { getCollection } from "astro:content";
+import { HeadMetadata } from "../../../components/head-metadata.tsx";
+import { CommonLayoutPage } from "../../../components/common-layout.tsx";
+import { getIntl } from "../../../utils/i18n";
+import "../../../styles/globals.css";
+
+const { lang } = Astro.params;
+const asPath = `/${lang}/blog`;
+const intl = getIntl(lang as "en" | "es");
+
+function getReadTime(content: string) {
+  const WPS = 275 / 60;
+  let images = 0;
+  const regex = /\w/;
+  let words = content.split(" ").filter((word) => {
+    if (word.includes("<img")) {
+      images += 1;
+    }
+    return regex.test(word);
+  }).length;
+  let imageAdjust = images * 4;
+  let imageSecs = 0;
+  let imageFactor = 12;
+  while (images) {
+    imageSecs += imageFactor;
+    if (imageFactor > 3) {
+      imageFactor -= 1;
+    }
+    images -= 1;
+  }
+  const minutes = Math.ceil(((words - imageAdjust) / WPS + imageSecs) / 60);
+  return minutes;
+}
+
+const posts = (await getCollection("blog")).map((post) => ({
+  ...post,
+  readTime: getReadTime(post.body),
+}));
+
+const postsByLang = posts.filter((post) => post.data.lang === lang);
+---
+
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <HeadMetadata
+      title="Blog | Isaac"
+      description="Un blog sobre desarrollo web, react, typescript, etc."
+      url={Astro.site ? `${Astro.site.href}blog` : "http://localhost:3000/blog"}
+    />
+  </head>
+  <body>
+    <CommonLayoutPage locale={lang} asPath={asPath} intl={intl}>
+      <div class="max-w-4xl mx-auto flex flex-col pt-4 sm:pt-10 md:px-0 px-5">
+        <h1 class="text-3xl text-white font-bold">
+          Blog
+          <span class="text-teal-600">📝</span>
+        </h1>
+        <div class="pt-4">
+          {
+            postsByLang.map((post) => (
+              <a href={`/${lang}/blog/${post.data.id}`}>
+                <div class="md:p-5 rounded-lg cursor-pointer hover:bg-gray-900">
+                  <h2 class="text-2xl font-bold  text-teal-600">
+                    {post.data.title}
+                  </h2>
+                  <p class="mt-4  text-[#d4d4d4]">{post.data.description}</p>
+                  <div class="mt-4 flex flex-wrap gap-y-2 items-center">
+                    {post.data?.tags?.split(",").map((tag) => (
+                      <span
+                        class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+                  <p class="mt-4  text-[#d4d4d4]">
+                    {new Date(post.data.date).toLocaleDateString("es-us", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}{" "}
+                    •{" "}
+                    {new Intl.NumberFormat("es-us", {
+                      style: "unit",
+                      unit: "minute",
+                      unitDisplay: "long",
+                    }).format(Number(post.readTime))}
+                  </p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </CommonLayoutPage>
+  </body>
+</html>

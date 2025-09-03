@@ -1,8 +1,10 @@
 import Giscus from "@giscus/react";
-import { useRouter } from "next/router";
 
-export default function CommentsSection() {
-  const router = useRouter();
+export default function CommentsSection({
+  locale,
+}: {
+  locale: "en" | "es";
+}) {
   return (
     <Giscus
       repo="BigDog1400/personal-site"
@@ -14,7 +16,7 @@ export default function CommentsSection() {
       emitMetadata="0"
       theme="preferred_color_scheme"
       loading="lazy"
-      lang={router.locale || "es"}
+      lang={locale || "es"}
     />
   );
 }

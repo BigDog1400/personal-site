@@ -1,14 +1,20 @@
-import Image from "next/image";
 import React from "react";
-import { CommonLayoutPage } from "../components/common-layout";
-import { HeadMetadata } from "../components/head-metadata";
+import { CommonLayoutPage } from "./common-layout";
+import { IntlShape } from "react-intl";
 
+interface LearningPageProps {
+  locale: "en" | "es";
+  asPath: string;
+  intl: IntlShape;
+}
 
-export default function Home() {
+export default function LearningPage({
+  locale,
+  asPath,
+  intl,
+}: LearningPageProps) {
   return (
-    <>
-      <HeadMetadata />
-      <CommonLayoutPage>
+    <CommonLayoutPage locale={locale} asPath={asPath} intl={intl}>
       <div className="py-6 mx-auto max-w-7xl sm:px-6 lg:px-8">
         <h1 className="text-3xl font-bold leading-tight text-white">Mis cursos recomendados</h1>
         <h2 className="mt-4 text-lg font-medium text-gray-500">Estos son los cursos que yo mismo he realizado y que me han ayudado a aprender y mejorar mis habilidades como desarrollador web.</h2>
@@ -39,7 +45,6 @@ export default function Home() {
         </div>
         <p className="mt-6 text-gray-500">Ahora puedes empezar a buscar trabajo :)</p>
       </div>
-      </CommonLayoutPage>
-    </>
+    </CommonLayoutPage>
   );
 }
