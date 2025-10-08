@@ -1,11 +1,13 @@
 import { remarkCodeHike } from "@code-hike/mdx";
-
-import theme from "shiki/themes/github-dark-dimmed.json" assert { type: "json" };
+import { createRequire } from "node:module";
 import withMDX from "@next/mdx";
 import rehypeSlug from "rehype-slug";
 import { remarkHeadingId } from "remark-custom-heading-id";
 import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import { frontMatterPlugin } from "./utils/from-matter-plugin.mjs";
+
+const require = createRequire(import.meta.url);
+const theme = require("shiki/themes/github-dark-dimmed.json");
 
 const _withMDX = withMDX({
   extension: /\.mdx?$/,
