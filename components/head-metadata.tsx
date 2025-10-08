@@ -29,6 +29,10 @@ export function HeadMetadata({
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={image} />
+      <meta
+        name="facebook-domain-verification"
+        content="uqsr9ahokvl520m5z7btx2k30szf4f"
+      />
     </Head>
   );
 }
