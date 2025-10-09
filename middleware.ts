@@ -10,14 +10,26 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const redirectedUrl = new URL(
-    `${nextUrl.pathname}${nextUrl.search}`,
+  if (
+    nextUrl.pathname.startsWith("/_next/") ||
+    nextUrl.pathname.startsWith("/__next_static/") ||
+    nextUrl.pathname === "/favicon.ico" ||
+    nextUrl.pathname === "/robots.txt" ||
+    nextUrl.pathname === "/sitemap.xml"
+  ) {
+    return NextResponse.next();
+  }
+
+  const redirectUrl = new URL(
+    `${nextUrl.pathname}${nextUrl.search}${nextUrl.hash}`,
     `${TARGET_PROTOCOL}://${TARGET_HOST}`,
   );
 
-  return NextResponse.redirect(redirectedUrl, 308);
+  return NextResponse.redirect(redirectUrl, 308);
 }
 
 export const config = {
-  matcher: "/((?!_next/static|_next/image|favicon.ico).*)",
+  matcher: [
+    "/((?!_next/static|_next/image|_next/data|favicon.ico|robots.txt|sitemap.xml).*)",
+  ],
 };
